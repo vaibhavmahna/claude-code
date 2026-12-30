@@ -9,14 +9,14 @@
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)](#-requirements)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-1F883D)](#-requirements)
 
-**The drop-in operating layer for Claude Code.** One command turns any repository into a governed, multi-agent workspace: model-tiered agents, hook-enforced guardrails, and a compliance gate on every commit.
+**The drop-in operating layer for Claude Code.** One command turns any repository into a governed, multi-agent workspace: model-tiered agents, layered hook-based safeguards, and a compliance review before commits.
 
 | | |
 |---|---|
 | **Agents** | 14 agents on four model tiers: Fable runs the security and compliance reviews, Opus plans, codes and reviews code, Sonnet writes docs, Haiku does lookups |
 | **Skills** | 17 skills for design, testing, security, compliance, docs, diagrams and token use |
-| **Compliance gate** | GDPR, SOC 2 and health-data rules every agent follows, and no commit until the compliance reviewer passes exactly what is staged |
-| **Guards** | Secrets, personal data and dangerous commands (`rm -rf`, force-push, `terraform destroy`) are blocked before they run |
+| **Compliance review** | Agents follow written GDPR, SOC 2 and health-data rules, and commits made through Claude Code wait for a reviewer PASS on the staged files |
+| **Guards** | Layered checks for common forms of secrets, personal data and dangerous commands (`rm -rf`, force-push, `terraform destroy`) |
 | **Knowledge graph** | An index Claude reads before searching, refreshed in the background |
 | **Context budget** | Each agent hands off to a fresh one at 75% of its context |
 
@@ -188,12 +188,14 @@ See `AGENTS.md` in your project for routing rules.
 
 Several independent layers enforce the policy, so one gap does not expose everything.
 
-- **Secrets and personal data** are blocked in prompts, file reads, writes, shell commands and web or MCP calls, and masked in tool output. Ordinary project files, such as an author email or local dev credentials, still work.
+- **Secrets and personal data** in common formats are checked for in prompts, file reads, writes, shell commands and web or MCP calls, and masked in tool output. Ordinary project files, such as an author email or local dev credentials, still work.
 - **Dangerous commands** are denied: deletes, force-push, `reset --hard`, infrastructure destroys, database drops, and code fetched from the web and run unread.
-- **Every commit is gated.** `git commit` is refused until the Fable **compliance-reviewer** has returned `COMPLIANCE: PASS` for exactly the staged files. Editing a file afterwards means a new review. A pull request needs the compliance note in its description.
-- **Agents cannot loosen the rules.** Settings, hooks, tools and the gate's state are protected from edits, and `install.py --check` fails in CI if a locked file or rule changed.
+- **Commits are gated.** A `git commit` made through Claude Code is refused until the Fable **compliance-reviewer** has returned `COMPLIANCE: PASS` for exactly the staged files. Editing a file afterwards means a new review. A pull request needs the compliance note in its description.
+- **The rules resist tampering.** Guards deny agent edits to settings, hooks, tools and the gate's state, and `install.py --check` fails in CI if a locked file or rule changed.
 
 Hooks apply to Claude, not to your terminal. Install with `--git-hook` to put commits you type yourself behind the same gate.
+
+These are layered security controls that reduce risk. They do not guarantee complete protection, and they are not a compliance certification.
 
 Full detail, including every guard, the detection rules, the git policy and the known limits: [docs/security.md](docs/security.md).
 

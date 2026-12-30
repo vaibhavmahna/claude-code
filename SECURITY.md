@@ -1,6 +1,6 @@
 # 🔒 Security policy
 
-Claude Code Harness installs hooks that block secrets, PII and destructive commands. A flaw in those guards, or in the installer that places them, matters to everyone who uses it. This page says how to report one.
+Claude Code Harness installs hooks that add layered checks against leaked secrets, PII and destructive commands. They lower risk and do not guarantee protection. A flaw in those guards, or in the installer that places them, matters to everyone who uses it. This page says how to report one.
 
 <!-- toc -->
 ## 📑 Contents
@@ -18,7 +18,7 @@ Claude Code Harness installs hooks that block secrets, PII and destructive comma
 
 | Version | Supported |
 |---|---|
-| 0.2.x | Yes |
+| 1.0.x | Yes |
 | Older | No |
 
 The current version is set in `template/claude/harness.json`.
@@ -44,7 +44,7 @@ This is a volunteer project. We aim to acknowledge a report within 7 days. Fix t
 
 ## 🚫 Out of scope
 
-The limits already listed under [Known limits](docs/security.md#-known-limits) in the README are known and documented. They include `@file` mentions, scripts that read secret files at runtime, blocked prompt text in local history, unusual secret formats, and context measured only after each tool call. Reports about those will be closed, unless you found a way to make them worse than documented.
+The limits already listed under [Known limits](docs/security.md#-known-limits) in the README are known and documented. They include `@file` mentions, gaps in script inspection (such as file names built at runtime), blocked prompt text in local history, unusual secret formats, and context measured only after each tool call. Reports about those will be closed, unless you found a way to make them worse than documented.
 
 ## 🧪 Use fake secrets
 

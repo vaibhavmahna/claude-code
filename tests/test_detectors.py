@@ -293,7 +293,7 @@ class TestSafeReadAndFailClosed(unittest.TestCase):
         self.assertNotIn("dGhpc2lzYWZha2V0b2tlbg", out)
         out = self.safe_read("secrets.yaml", "db:\n  password: hunter2isweak\n  host: db.internal\n")
         self.assertNotIn("hunter2isweak", out)
-        self.assertIn("  password: ***REDACTED:value***", out)
+        self.assertRegex(out, r"  password: \*\*\*REDACTED:[\w.]+\*\*\*")  # either masking layer may label it
         self.assertIn("db:", out)
 
     def test_safe_read_leaves_ordinary_files_readable(self):
